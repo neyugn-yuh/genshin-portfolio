@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#211b58" />
+    <meta
+      name="description"
+      content="Khám phá portfolio của Justin qua pháp khí Thiên Tinh và ba mô hình 3D tương tác lấy cảm hứng từ Teyvat."
+    />
+    <title>Justin · Hồ sơ Nhà Lữ Hành</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" as="image" href="assets/firmament.webp" />
+    <link rel="preload" as="fetch" href="assets/astral.glb" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body data-element="0" data-page="profile">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="spark" viewBox="0 0 32 32">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M16 0c2 11 4 13 16 16-12 2-14 5-16 16C14 21 12 18 0 16 12 13 14 11 16 0Z"
+        />
+      </symbol>
+      <symbol id="electro" viewBox="0 0 40 40">
+        <g fill="currentColor" stroke="none">
+          <path
+            id="swirl"
+            d="M20.3 2.1c-4.8 4.2-6.4 8-4.5 11.7 1.3 2.7 4.8 3.7 7.4 2 2.9-1.9 2.7-5.7.6-7.1 6.4 1.2 10.2 7.2 10.3 12.8 3.2-9.7-3.3-18.8-13.8-19.4Z"
+          />
+          <use href="#swirl" transform="rotate(120 20 20)" />
+          <use href="#swirl" transform="rotate(240 20 20)" />
+          <circle cx="20" cy="20" r="2.3" />
+        </g>
+      </symbol>
+      <symbol id="anemo" viewBox="0 0 40 40">
+        <g fill="currentColor" stroke="none">
+          <path
+            id="feather"
+            d="M19 26C12 23 6 18 2 6c4 3 9 6 14 7 1.8 2 2.6 6 3 13ZM3 15c3 5 7 9 13 11-6 2-9-2-11-4 3 1 4 1 5 1-4-2-6-4-7-8Zm13 13c-8 0-10 4-7 6 2 2 5-1 3-3 1 0 3-1 4-3Z"
+          />
+          <use href="#feather" transform="translate(40) scale(-1 1)" />
+          <path d="M20 2l2 8-2 9-2-9Zm0 24 3 5-3 7-3-7Z" />
+        </g>
+      </symbol>
+      <symbol id="geo" viewBox="0 0 40 40">
+        <g
+          transform="rotate(45 20 20)"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3.4"
+          stroke-linejoin="miter"
+        >
+          <path d="M8 8h24v24H8zM8 15h17v10H15v7M20 8v7m12 5h-7M8 20h7" />
+        </g>
+      </symbol>
+      <symbol id="attribute" viewBox="0 0 32 32">
+        <path d="M16 2 20 12 30 16 20 20 16 30 12 20 2 16 12 12Z" fill="currentColor" stroke="none" />
+        <path d="m6 6 10 4 10-4-4 10 4 10-10-4-10 4 4-10Z" />
+        <path d="m16 10 3 6-3 6-3-6Z" stroke="none" fill="#635892" />
+      </symbol>
+      <symbol id="gallery" viewBox="0 0 32 32">
+        <path d="m16 2 13 7-13 7L3 9Zm-13 12 13 7 13-7M3 20l13 8 13-8" />
+        <path fill="currentColor" d="m16 6 6 3-6 3-6-3Z" />
+      </symbol>
+      <symbol id="flower" viewBox="0 0 32 32">
+        <path id="petal" d="M16 13Q8 7 16 1q8 6 0 12Z" fill="currentColor" stroke="none" />
+        <use href="#petal" transform="rotate(60 16 16)" />
+        <use href="#petal" transform="rotate(120 16 16)" />
+        <use href="#petal" transform="rotate(180 16 16)" />
+        <use href="#petal" transform="rotate(240 16 16)" />
+        <use href="#petal" transform="rotate(300 16 16)" />
+        <circle cx="16" cy="16" r="2" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 32 32">
+        <path
+          d="M16 9Q11 5 3 6v19q9-1 13 3 5-4 13-3V6Q21 5 16 9Zm0 0v19M7 11l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1"
+        />
+      </symbol>
+      <symbol id="orbit" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="10" />
+        <ellipse cx="16" cy="16" rx="16" ry="5.5" transform="rotate(-32 16 16)" />
+        <path d="m23 3 1 3 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="currentColor" />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 10h4l5-4v12l-5-4H3zM16 9.5a4 4 0 0 1 0 5m3-8a8 8 0 0 1 0 11" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 10h4l5-4v12l-5-4H3zm13 0 5 5m0-5-5 5" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></symbol>
+      <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z" />
+        <circle cx="12" cy="10" r="2" />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 24 24">
+        <path d="m12 1 10 5.5v11L12 23 2 17.5v-11ZM2 6.5 12 12l10-5.5M12 12v11" />
+      </symbol>
+      <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" /></symbol>
+      <symbol id="drag" viewBox="0 0 24 24">
+        <rect x="6.5" y="2" width="11" height="20" rx="5.5" />
+        <path d="M12 6v4" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="m7 5 11 7-11 7Z" fill="currentColor" /></symbol>
+    </svg>
+    <div class="sky" aria-hidden="true"></div>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <header>
+      <div class="identity">
+        <svg class="element-mark"><use href="#electro" /></svg><span id="affinity">Hệ Lôi</span><i></i
+        ><span>Justin</span>
+      </div>
+      <div class="elements" role="group" aria-label="Chọn nguyên tố và vùng đất">
+        <button class="element" aria-label="Lôi · Inazuma" title="Lôi · Inazuma" aria-pressed="true">
+          <svg><use href="#electro" /></svg>
+        </button>
+        <button class="element" aria-label="Phong · Mondstadt" title="Phong · Mondstadt" aria-pressed="false">
+          <svg><use href="#anemo" /></svg>
+        </button>
+        <button class="element" aria-label="Nham · Liyue" title="Nham · Liyue" aria-pressed="false">
+          <svg><use href="#geo" /></svg>
+        </button>
+      </div>
+      <div class="actions">
+        <button class="round" id="audio" aria-pressed="false" title="Bật âm thanh" aria-label="Bật âm thanh">
+          <svg><use href="#mute" /></svg>
+        </button>
+        <button class="round" id="fullscreen" aria-label="Toàn màn hình" title="Toàn màn hình">
+          <svg><use href="#expand" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <nav aria-label="Hồ sơ">
+        <button data-page="profile" aria-current="page">
+          <svg><use href="#attribute" /></svg>Thuộc Tính
+        </button>
+        <button data-page="projects">
+          <svg><use href="#gallery" /></svg>Tác Phẩm
+        </button>
+        <button data-page="skills">
+          <svg><use href="#flower" /></svg>Thiên Phú
+        </button>
+        <button data-page="story">
+          <svg><use href="#book" /></svg>Hồ Sơ
+        </button>
+      </nav>
+      <section class="showcase" aria-label="Trình xem 3D">
+        <div id="stage">
+          <div class="aureole"></div>
+          <img id="poster" src="assets/astral.webp" alt="Pháp khí Thiên Tinh" />
+          <canvas
+            id="model"
+            tabindex="0"
+            aria-label="Mô hình 3D. Kéo hoặc dùng phím mũi tên để xoay, cộng trừ để thu phóng, Home để về góc gốc."
+          ></canvas>
+        </div>
+        <div class="turntable">
+          <div></div>
+          <b></b>
+        </div>
+        <button class="switch previous" aria-label="Nguyên tố trước">
+          <svg><use href="#left" /></svg>
+        </button>
+        <button class="switch next" aria-label="Nguyên tố tiếp theo">
+          <svg><use href="#left" /></svg>
+        </button>
+        <div class="viewer-tools">
+          <button class="round" id="reset" title="Góc nhìn gốc" aria-label="Góc nhìn gốc">
+            <svg><use href="#reset-icon" /></svg>
+          </button>
+          <button
+            class="round"
+            id="freeze"
+            title="Dừng chuyển động"
+            aria-pressed="false"
+            aria-label="Dừng chuyển động"
+          >
+            <svg><use href="#pause" /></svg>
+          </button>
+        </div>
+      </section>
+      <section class="panel" aria-live="polite">
+        <div id="content"></div>
+        <button id="action" class="primary">
+          <span class="coin"
+            ><svg><use href="#spark" /></svg></span
+          ><span>Xem tác phẩm</span>
+        </button>
+      </section>
+    </main>
+    <footer>
+      <div class="instructions">
+        <svg><use href="#drag" /></svg><span>Kéo để xoay</span><b></b><span>Cuộn để thu phóng</span>
+      </div>
+      <button id="focus">
+        <svg><use href="#expand" /></svg><span>Ẩn giao diện</span>
+      </button>
+    </footer>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="detail-surface">
+        <button id="dismiss" aria-label="Đóng">
+          <svg><use href="#close" /></svg>
+        </button>
+        <div id="details"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
